@@ -1,123 +1,114 @@
-"use client";
+import Link from "next/link";
 
-import { useState, useEffect } from "react";
-import { format } from "date-fns";
-import { toZonedTime } from "date-fns-tz";
-import CityCard from "@/components/CityCard";
-import CitySearch from "@/components/CitySearch";
-import { allCities, City } from "@/lib/cities";
-
-const STORAGE_KEY = "worldspot-cities";
+const tools = [
+  {
+    name: "World Clock",
+    description: "Beautiful world clock with stunning city images from around the globe",
+    icon: "🌍",
+    href: "/tools/world-clock",
+    color: "from-blue-500 to-cyan-500",
+  },
+  {
+    name: "Countdown",
+    description: "Create stunning countdowns to any event with scenic backgrounds",
+    icon: "⏱️",
+    href: "/tools/countdown",
+    color: "from-purple-500 to-pink-500",
+  },
+  {
+    name: "Stopwatch",
+    description: "Precision stopwatch with lap timing and beautiful design",
+    icon: "⏲️",
+    href: "/tools/stopwatch",
+    color: "from-orange-500 to-red-500",
+  },
+  {
+    name: "Time Zone Converter",
+    description: "Convert times between different time zones instantly",
+    icon: "🕐",
+    href: "/tools/timezone",
+    color: "from-green-500 to-teal-500",
+  },
+  {
+    name: "Unit Converter",
+    description: "Convert between units with visual examples",
+    icon: "📐",
+    href: "/tools/unit-converter",
+    color: "from-indigo-500 to-purple-500",
+  },
+  {
+    name: "Date Calculator",
+    description: "Calculate differences between dates, add or subtract days",
+    icon: "📅",
+    href: "/tools/date-calculator",
+    color: "from-pink-500 to-rose-500",
+  },
+  {
+    name: "Age Calculator",
+    description: "Calculate age in years, months, and days",
+    icon: "🎂",
+    href: "/tools/age-calculator",
+    color: "from-yellow-500 to-orange-500",
+  },
+  {
+    name: "Password Generator",
+    description: "Generate secure, random passwords",
+    icon: "🔐",
+    href: "/tools/password-generator",
+    color: "from-gray-600 to-gray-800",
+  },
+  {
+    name: "QR Code Generator",
+    description: "Generate QR codes for any text or URL",
+    icon: "📱",
+    href: "/tools/qr-generator",
+    color: "from-green-400 to-green-600",
+  },
+];
 
 export default function Home() {
-  const [selectedCities, setSelectedCities] = useState<City[]>([]);
-  const [localTime, setLocalTime] = useState<string>("");
-  const [localDate, setLocalDate] = useState<string>("");
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setSelectedCities(parsed);
-      } catch {
-        setSelectedCities(allCities.slice(0, 6));
-      }
-    } else {
-      setSelectedCities(allCities.slice(0, 6));
-    }
-    setIsLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isLoaded) return;
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedCities));
-  }, [selectedCities, isLoaded]);
-
-  useEffect(() => {
-    const updateLocalTime = () => {
-      const now = new Date();
-      const zonedTime = toZonedTime(now, Intl.DateTimeFormat().resolvedOptions().timeZone);
-      setLocalTime(format(zonedTime, "HH:mm:ss"));
-      setLocalDate(format(zonedTime, "EEEE, MMMM d, yyyy"));
-    };
-
-    updateLocalTime();
-    const interval = setInterval(updateLocalTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleAddCity = (city: City) => {
-    if (!selectedCities.find((c) => c.id === city.id)) {
-      setSelectedCities([...selectedCities, city]);
-    }
-  };
-
-  const handleRemoveCity = (id: string) => {
-    setSelectedCities(selectedCities.filter((c) => c.id !== id));
-  };
-
-  const selectedIds = selectedCities.map((c) => c.id);
-
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-gray-900 dark:to-gray-800">
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                WorldSpot
-              </h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Beautiful world clock</p>
-            </div>
-            <div className="text-right">
-              <p className="text-2xl font-mono font-bold">{localTime}</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">{localDate}</p>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <div className="max-w-md">
-            <CitySearch
-              cities={allCities}
-              onAddCity={handleAddCity}
-              selectedCityIds={selectedIds}
-            />
-          </div>
+    <main className="min-h-[calc(100vh-4rem)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            VisualTools
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Beautiful, visual utility tools designed to make everyday tasks easier
+          </p>
         </div>
 
-        {selectedCities.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="text-6xl mb-4">🌍</div>
-            <h2 className="text-2xl font-semibold mb-2">No cities added yet</h2>
-            <p className="text-gray-500">Search for a city above to get started</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {selectedCities.map((city) => (
-              <CityCard key={city.id} city={city} onRemove={handleRemoveCity} />
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tools.map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="group relative overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className={`absolute inset-0 bg-gradient-to-br ${tool.color} opacity-0 group-hover:opacity-10 transition-opacity`} />
+              <div className="p-6">
+                <div className="text-4xl mb-4">{tool.icon}</div>
+                <h2 className="text-xl font-semibold mb-2">{tool.name}</h2>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">{tool.description}</p>
+              </div>
+              <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${tool.color} transform scale-x-0 group-hover:scale-x-100 transition-transform`} />
+            </Link>
+          ))}
+        </div>
 
-        <div className="mt-12 text-center">
-          <div className="inline-block p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200">
-              💡 Tip: Hover over a city card and click the × button to remove it
-            </p>
+        <div className="mt-16 text-center">
+          <div className="inline-block p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
+            <p className="text-gray-600 dark:text-gray-400 mb-2">💡 More tools coming soon!</p>
+            <p className="text-sm text-gray-500">All tools are free to use • No registration required</p>
           </div>
         </div>
       </div>
 
-      <footer className="mt-20 py-8 border-t border-gray-200 dark:border-gray-700">
+      <footer className="py-8 border-t border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-gray-500 dark:text-gray-400 text-sm">
-            Images from Pexels • Built with ❤️
+            Images from Pexels • Built with ❤️ using Next.js
           </p>
         </div>
       </footer>
