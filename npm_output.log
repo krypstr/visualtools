@@ -1,0 +1,14 @@
+
+> opencode@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+
+✓ Starting...
+✓ Ready in 1353ms
+○ Compiling / ...
+ GET / 200 in 4.7s (compile: 4.3s, render: 400ms)
+○ Compiling /tools/finance-dashboard ...
+ GET /tools/finance-dashboard 200 in 4.5s (compile: 4.1s, render: 327ms)
